@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification System - Day 98</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-bell"></i>
+                    <h1>Notification System</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="clear-all-btn">
+                        <i class="fas fa-trash"></i>
+                        Clear All
+                    </button>
+                    <button class="btn btn-secondary" id="settings-btn">
+                        <i class="fas fa-cog"></i>
+                        Settings
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Controls Panel -->
+            <div class="controls-panel">
+                <div class="panel-section">
+                    <h2>Notification Type</h2>
+                    <div class="button-group">
+                        <button class="btn btn-success" data-type="success">
+                            <i class="fas fa-check-circle"></i>
+                            Success
+                        </button>
+                        <button class="btn btn-error" data-type="error">
+                            <i class="fas fa-exclamation-circle"></i>
+                            Error
+                        </button>
+                        <button class="btn btn-warning" data-type="warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Warning
+                        </button>
+                        <button class="btn btn-info" data-type="info">
+                            <i class="fas fa-info-circle"></i>
+                            Info
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2>Position</h2>
+                    <div class="position-grid">
+                        <button class="position-btn" data-position="top-left">
+                            <i class="fas fa-arrow-up-left"></i>
+                            Top Left
+                        </button>
+                        <button class="position-btn active" data-position="top-right">
+                            <i class="fas fa-arrow-up-right"></i>
+                            Top Right
+                        </button>
+                        <button class="position-btn" data-position="top-center">
+                            <i class="fas fa-arrow-up"></i>
+                            Top Center
+                        </button>
+                        <button class="position-btn" data-position="bottom-left">
+                            <i class="fas fa-arrow-down-left"></i>
+                            Bottom Left
+                        </button>
+                        <button class="position-btn" data-position="bottom-right">
+                            <i class="fas fa-arrow-down-right"></i>
+                            Bottom Right
+                        </button>
+                        <button class="position-btn" data-position="bottom-center">
+                            <i class="fas fa-arrow-down"></i>
+                            Bottom Center
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2>Custom Notification</h2>
+                    <div class="form-group">
+                        <label for="notification-title">Title</label>
+                        <input type="text" id="notification-title" placeholder="Enter notification title">
+                    </div>
+                    <div class="form-group">
+                        <label for="notification-message">Message</label>
+                        <textarea id="notification-message" rows="3" placeholder="Enter notification message"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="notification-type">Type</label>
+                            <select id="notification-type">
+                                <option value="success">Success</option>
+                                <option value="error">Error</option>
+                                <option value="warning">Warning</option>
+                                <option value="info">Info</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="notification-duration">Duration (ms)</label>
+                            <input type="number" id="notification-duration" value="5000" min="0" placeholder="0 = no auto-dismiss">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="notification-sound" checked>
+                            <span>Play sound</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="notification-action" checked>
+                            <span>Show action button</span>
+                        </label>
+                    </div>
+                    <button class="btn btn-primary btn-block" id="show-custom-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        Show Custom Notification
+                    </button>
+                </div>
+
+                <div class="panel-section">
+                    <h2>Quick Actions</h2>
+                    <div class="button-group">
+                        <button class="btn btn-success" id="quick-success-btn">
+                            <i class="fas fa-bolt"></i>
+                            Quick Success
+                        </button>
+                        <button class="btn btn-error" id="quick-error-btn">
+                            <i class="fas fa-bolt"></i>
+                            Quick Error
+                        </button>
+                        <button class="btn btn-warning" id="quick-warning-btn">
+                            <i class="fas fa-bolt"></i>
+                            Quick Warning
+                        </button>
+                        <button class="btn btn-info" id="quick-info-btn">
+                            <i class="fas fa-bolt"></i>
+                            Quick Info
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2>Batch Notifications</h2>
+                    <div class="form-group">
+                        <label for="batch-count">Number of Notifications</label>
+                        <input type="number" id="batch-count" value="5" min="1" max="20">
+                    </div>
+                    <button class="btn btn-primary btn-block" id="batch-btn">
+                        <i class="fas fa-layer-group"></i>
+                        Show Batch
+                    </button>
+                </div>
+            </div>
+
+            <!-- Notification History -->
+            <div class="history-panel">
+                <div class="panel-header">
+                    <h2>Notification History</h2>
+                    <button class="btn-icon" id="toggle-history">
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+                <div class="history-content" id="history-content">
+                    <p class="empty-state">No notifications yet. Create one to see it here!</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Notification Container -->
+        <div class="notification-container" id="notification-container"></div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settings-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Notification Settings</h3>
+                <button class="modal-close" id="close-settings-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="setting-sound" checked>
+                        <span>Enable sound notifications</span>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="setting-animations" checked>
+                        <span>Enable animations</span>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="setting-history" checked>
+                        <span>Save notification history</span>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label for="setting-max-notifications">Max visible notifications</label>
+                    <input type="number" id="setting-max-notifications" value="5" min="1" max="10">
+                </div>
+                <div class="form-group">
+                    <label for="setting-default-duration">Default duration (ms)</label>
+                    <input type="number" id="setting-default-duration" value="5000" min="0">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="reset-settings-btn">Reset</button>
+                <button class="btn btn-primary" id="save-settings-btn">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+
